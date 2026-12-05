@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyTrack 3D</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage"></div><div id="rw"><div id="rdr" title="Aircraft radar"><div class="rglass"></div><svg class="rico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 19 7"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><canvas id="rc"></canvas><button id="rrg" title="Change range">5000 km</button></div><div id="rtip" class="gl"></div></div><canvas id="m2"></canvas><div id="lb"></div>
+<nav class="gl">
+ <div class="logo"><span data-ic="plane"></span><span class="lg2">SKYTRACK<b>3D</b></span></div>
+ <div class="live"><i></i><span>SIMULATED LIVE FLIGHTS</span></div>
+ <div class="st"><div>FLIGHTS <b id="cnt">0</b></div><div>CRUISING <b id="cr">0</b></div><div id="clk"><b>--:--:--</b></div></div>
+ <div class="sr"><span data-ic="search"></span><input id="q" placeholder="Search flight, city, airport" autocomplete="off"><div id="dd" class="gl"></div></div>
+ <div class="me" title="Student profile"><div class="av">AA</div><div><div class="nm">Abrorov Abdulaziz</div><div class="gp">KGX - 01 - 25</div><div class="cd"><i>ID</i>9012653</div></div></div>
+</nav>
+<div class="list gl" id="list"><h4>FLIGHTS</h4><div id="rows"></div></div>
+<div class="info gl" id="info"><span class="x" onclick="select(null)">✕</span><h4>FLIGHT DETAILS</h4><div class="mini" id="mini"><div class="mtag" id="mtag"></div><button class="btn mex" onclick="openSh()"><span data-ic="cube"></span>Inspect 3D</button></div><div id="ib"></div></div>
+<div id="sh"><div id="shv"></div><div class="shh gl"><div id="sht"></div><small id="pcap"></small></div>
+<div class="shc gl"><button class="btn" id="sAu">Auto-rotate</button><button class="btn" id="sGe">Gear</button><button class="btn" id="sRe">Reset</button><button class="btn" id="sX">✕ Close</button></div>
+<div class="shp gl"><h4>AIRLINE LIVERY</h4><div class="chips" id="chA"></div><h4>AIRCRAFT TYPE</h4><div class="chips" id="chT"></div><h4>EXPLORE EXTERIOR</h4><div class="chips" id="chP"></div><h4>SPECIFICATIONS</h4><div id="spec"></div><div id="shi"></div></div></div>
+<div id="ctl" class="gl">
+ <button class="btn" id="bp" title="Pause or resume"><span data-ic="pause"></span><span>Pause</span></button>
+ <button class="btn" id="bv" title="Toggle 3D / 2D"><span data-ic="map"></span><span>2D Map</span></button>
+ <button class="btn" id="bh" title="Aircraft exterior showroom"><span data-ic="cube"></span><span>Hangar</span></button>
+ <button class="btn" id="be" title="Realistic Earth mode"><span data-ic="earth"></span><span>Earth</span></button>
+ <button class="btn" id="bk" title="Hacker terminal"><span data-ic="term"></span><span>Terminal</span></button>
+ <button class="btn on" id="bm" title="Mountains"><span data-ic="mtn"></span><span>Peaks</span></button>
+ <button class="btn" id="bs" title="Switch mountain style: Natural / Cyber"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>Natural</span></button>
+ <button class="btn" id="bl" title="Toggle labels"><span data-ic="tag"></span><span>Labels</span></button>
+ <button class="btn" id="zi" title="Zoom in"><span data-ic="plus"></span><span>Zoom In</span></button>
+ <button class="btn" id="zo" title="Zoom out"><span data-ic="minus"></span><span>Zoom Out</span></button>
+ <button class="btn" id="bf" title="Fullscreen"><span data-ic="max"></span><span>Fullscreen</span></button>
+ <button class="btn" id="lt"><span data-ic="list"></span><span>Flights</span></button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<div id="fpl" class="fl" style="display:none;z-index:3"></div>
+<div id="mt"><canvas id="mtc"></canvas><svg id="mrl"></svg>
+<div class="mth gl"><b id="mtn"></b><small id="mtr"></small></div>
+<div class="mtp gl" id="mtp"></div>
+<div class="mtb gl"><button class="btn" id="mAu">Auto-rotate</button><button class="btn" id="mRe">Reset</button><button class="btn" id="mX">✕ Close</button></div></div>
+<div id="hk"><canvas id="hkr"></canvas><div class="hkh"><i></i>SKYTRACK://ROOT_TERMINAL<span class="x" onclick="hkT()">✕</span></div>
+<div class="hkb"><div class="hkm" id="hkm"><button data-t="sys" class="on"><span data-ic="net"></span><span>SYSTEM</span></button><button data-t="feed"><span data-ic="fl"></span><span>FEED</span></button><button data-t="apt"><span data-ic="pin"></span><span>NODES</span></button><button data-t="ek"><span data-ic="plane"></span><span>EMIRATES</span></button></div><div id="hkv"></div></div>
+<div id="hkc"><span>&gt;</span><input id="hki" placeholder="help" autocomplete="off" spellcheck="false"></div></div>
+
+
+
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+services:
+  skytrack:
+    build: .
+    container_name: skytrack-3d
+    ports:
+      - "8080:80"
+    restart: unless-stopped
